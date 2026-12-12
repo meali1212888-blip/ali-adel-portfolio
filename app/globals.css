@@ -8,6 +8,8 @@
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
 :root{--s:1}
 html,body{margin:0;padding:0;background:#fafafa}
 body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -126,6 +128,14 @@ html.reduced .caps{margin-bottom:60px}
 .quicknav a.qlogo{width:56px;padding:0;gap:0;justify-content:center}
 .quicknav .mark{width:24px;height:24px;display:block}
 .quicknav a.qlogo:hover,.quicknav a.qlogo:focus-visible{background:#ffffff1f;color:inherit}
+.scrollhint{position:fixed;z-index:19;left:50%;translate:-50% 0;bottom:calc(76px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:#111110d9;color:#f2f4ee;
+  border:1px solid #ffffff1f;box-shadow:0 6px 18px #00000024;font:500 12px/1 thSans,sans-serif;
+  pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+.scrollhint.gone{opacity:0;transform:translateY(9px)}
+.scrollhint svg{width:11px;height:11px;display:block;animation:hintbob 1.7s ease-in-out infinite}
+@keyframes hintbob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2.5px)}}
+@media(prefers-reduced-motion:reduce){.scrollhint{transition:none}.scrollhint svg{animation:none}}
 #folders,#story,#contact{scroll-margin-top:55px}
 .hl1{margin-top:34px}
 .inquiry{margin:calc(12px * var(--s)) 0 0;display:grid;gap:11px}

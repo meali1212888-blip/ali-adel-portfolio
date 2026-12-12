@@ -155,9 +155,24 @@ export function initPortfolio(): () => void {
       return [rect.top + pos - 7, rect.bottom + pos + 12] as [number, number];
     });
     updateDock();
+    updateHint();
+  }
+  /* ---------- رسالة الإنزال: بتظهر في الأول وبتختفي بعد أول سكرول ---------- */
+  const scrollHint = document.getElementById("scrollHint");
+  let hintHidden = false;
+  function updateHint() {
+    if (!scrollHint) return;
+    const hidden = dockScroll() > 80;
+    if (hidden === hintHidden) return;
+    hintHidden = hidden;
+    scrollHint.classList.toggle("gone", hidden);
+  }
+  function tick() {
+    updateDock();
+    updateHint();
   }
   function onScroll() {
-    if (!dockFrame) dockFrame = requestAnimationFrame(updateDock);
+    if (!dockFrame) dockFrame = requestAnimationFrame(tick);
   }
   function scheduleDockMeasure() {
     if (dockMeasureFrame) return;

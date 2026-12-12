@@ -159,10 +159,17 @@ export function initPortfolio(): () => void {
   }
   /* ---------- رسالة الإنزال: بتظهر في الأول وبتختفي بعد أول سكرول ---------- */
   const scrollHint = document.getElementById("scrollHint");
+  const contactSection = document.getElementById("contact");
   let hintHidden = false;
+  let hintRaised = false;
   function updateHint() {
     if (!scrollHint) return;
-    const hidden = dockScroll() > 80;
+    const raised = dockScroll() < 90; // فوق زرار الهيرو لسه في الشاشة
+    if (raised !== hintRaised) {
+      hintRaised = raised;
+      scrollHint.classList.toggle("up", raised);
+    }
+    const hidden = !!contactSection && contactSection.getBoundingClientRect().top < window.innerHeight - 8;
     if (hidden === hintHidden) return;
     hintHidden = hidden;
     scrollHint.classList.toggle("gone", hidden);

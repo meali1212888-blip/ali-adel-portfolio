@@ -1389,6 +1389,9 @@ var ASSETS_KF = {
   var morphs = tiles.map(function (t) { return t.morph; });
   var movers = tiles.map(function (t) { return t.qmover; });
   var words = [].slice.call(stmt.querySelectorAll(".w"));
+  /* the fine print belongs to the price line: it must let go with the sentence, not hang on screen */
+  var fineEl = stmt.querySelector(".fine");
+  if (fineEl) words.push(fineEl);
   var defEls = names.map(function (n) { return n.def; });
   var qWords = qs.map(function (q) { return q.word; });
   var qBase = qs.map(function (q) { return q.qm; });

@@ -124,6 +124,16 @@ html.reduced .caps{margin-bottom:60px}
 .orline{display:flex;align-items:center;gap:calc(10px * var(--s));margin:calc(26px * var(--s)) 0 0;
   font-family:thSans,sans-serif;font-size:calc(12px * var(--s));color:#77777b}
 .orline::before,.orline::after{content:"";height:1px;flex:1 1 auto;background:#dfe4de}
+/* on a wide screen the words sit on one side and the form on the other */
+@media (min-width:900px){
+  #contact .col{width:min(1080px,calc(100% - 88px));display:grid;grid-template-columns:1fr 1fr;
+    column-gap:clamp(40px,calc(84px * var(--s)),124px);align-items:start}
+  #contact .ctext{align-self:center}
+  #contact .kick,#contact .ctitle{text-align:start}
+  #contact .ctitle{font-size:calc(40px * var(--s))}
+  #contact .orline{margin-top:0}
+  #contact .inquiry{margin-top:calc(16px * var(--s))}
+}
 
 /* ---------- navigation and inquiry ---------- */
 .quicknav{position:fixed;z-index:20;top:max(8px, env(safe-area-inset-top));left:50%;translate:-50% 0;
@@ -188,8 +198,10 @@ html.reduced .caps{margin-bottom:60px}
 @media (min-width:900px){
   .hero-photo{width:calc(340px * var(--s));height:calc(440px * var(--s));
     border-radius:calc(170px * var(--s)) calc(170px * var(--s)) 0 0}
-  .hl1{right:max(calc(14px * var(--s)),calc(50% - 305px * var(--s)))}
-  .hl2{left:max(calc(17px * var(--s)),calc(50% - 300px * var(--s)))}
+  /* the name is the loudest thing on the page: bigger, and sat at mid height beside the mark */
+  .heroname>span{font-size:calc(88px * var(--s))}
+  .hl1{top:calc(var(--hh, 0px) * .44);right:max(calc(14px * var(--s)),calc(50% - 400px * var(--s)))}
+  .hl2{bottom:calc(var(--hh, 0px) * .18);left:max(calc(17px * var(--s)),calc(50% - 400px * var(--s)))}
 }
 /* ---------- the folder cards ---------- */
 #folders{position:relative;z-index:4;margin-top:0;padding:calc(22px * var(--s)) 16px calc(28px * var(--s));background:#1b261b;overflow-x:clip}
@@ -197,8 +209,8 @@ html.reduced .caps{margin-bottom:60px}
 @media (min-width:900px){.folders-col{max-width:1400px;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 @media (max-width:899px){
   .fcard[data-k="projects"]{order:1!important}
-  .fcard[data-k="idea"]{order:2!important}
-  .fcard[data-k="partners"]{order:3!important}
+  .fcard[data-k="partners"]{order:2!important}
+  .fcard[data-k="idea"]{order:3!important}
   .fcard[data-k="tools"]{order:4!important}
 }
 
@@ -316,16 +328,37 @@ html.reduced .caps{margin-bottom:60px}
   .paper{top:100px;height:194px}
 }
 @media(prefers-reduced-motion:reduce){.paper,.folder,.gc-sheet,.gc-flip,.gc-fan i{transition:none}}
-  font-family:thSans,sans-serif;font-weight:700;font-size:11px;padding:5px 11px;border-radius:9px;
-  box-shadow:0 6px 14px #00000055}
 /* ---------- كلمني دلوقتي ---------- */
-.kalamni{isolation:isolate;padding:calc(98px * var(--s)) 0 calc(98px * var(--s))}
+.kalamni{isolation:isolate;display:flex;align-items:center;justify-content:center;padding:calc(98px * var(--s)) 0 calc(98px * var(--s));min-height:calc(520px * var(--s))}
 .kfield{position:absolute;inset:0;pointer-events:none}
 .kf{position:absolute;border-radius:26%;overflow:hidden;will-change:transform;
   box-shadow:0 calc(6px * var(--s)) calc(16px * var(--s)) rgba(0,0,0,.16)}
 .kf img{width:100%;height:100%;object-fit:cover;display:block}
 .kf.back{z-index:1;opacity:.7}
 .kf.front{z-index:3}
+/* the scatter: fixed spots around the line, a few hanging off the edges */
+.kf.k1{left:5%;top:10%;width:calc(92px * var(--s));height:calc(92px * var(--s))}
+.kf.k2{left:26%;top:-4%;width:calc(72px * var(--s));height:calc(72px * var(--s))}
+.kf.k3{left:82%;top:9%;width:calc(98px * var(--s));height:calc(98px * var(--s))}
+.kf.k4{left:98%;top:6%;width:calc(52px * var(--s));height:calc(52px * var(--s))}
+.kf.k5{left:-1%;top:40%;width:calc(84px * var(--s));height:calc(84px * var(--s))}
+.kf.k6{left:97%;top:36%;width:calc(68px * var(--s));height:calc(68px * var(--s))}
+.kf.k7{left:7%;top:76%;width:calc(76px * var(--s));height:calc(76px * var(--s))}
+.kf.k8{left:50%;top:87%;width:calc(62px * var(--s));height:calc(62px * var(--s))}
+.kf.k9{left:80%;top:84%;width:calc(104px * var(--s));height:calc(104px * var(--s))}
+.kf.k10{left:96%;top:68%;width:calc(82px * var(--s));height:calc(82px * var(--s))}
+@media(max-width:899px){
+  .kf.k1{left:1%;top:2%;width:calc(40px * var(--s));height:calc(40px * var(--s))}
+  .kf.k2{left:27%;top:-4%;width:calc(32px * var(--s));height:calc(32px * var(--s))}
+  .kf.k3{left:70%;top:1%;width:calc(44px * var(--s));height:calc(44px * var(--s))}
+  .kf.k4{left:97%;top:13%;width:calc(30px * var(--s));height:calc(30px * var(--s))}
+  .kf.k5{left:-4%;top:16%;width:calc(34px * var(--s));height:calc(34px * var(--s))}
+  .kf.k6{left:88%;top:23%;width:calc(26px * var(--s));height:calc(26px * var(--s))}
+  .kf.k7{left:3%;top:82%;width:calc(36px * var(--s));height:calc(36px * var(--s))}
+  .kf.k8{left:40%;top:90%;width:calc(30px * var(--s));height:calc(30px * var(--s))}
+  .kf.k9{left:72%;top:84%;width:calc(42px * var(--s));height:calc(42px * var(--s))}
+  .kf.k10{left:96%;top:78%;width:calc(30px * var(--s));height:calc(30px * var(--s))}
+}
 .kline{position:relative;font-family:thDisplay,thSans,sans-serif;font-weight:700;color:#1d1d1f;
   margin:0;text-align:center;font-size:calc(54px * var(--s));line-height:1.02;letter-spacing:-.01em}
 .ksub{position:relative;font-family:thSans,sans-serif;font-weight:500;font-size:calc(14px * var(--s));
@@ -338,17 +371,11 @@ html.reduced .caps{margin-bottom:60px}
 .ring-toggle:focus-visible{outline:2px solid #537761;outline-offset:3px}
 .ring-toggle:active{background:#dce6d8}
 @media(max-width:767px){.kalamni{padding-bottom:calc(86px * var(--s))}}
-/* ---------- question cascade ---------- */
-.cascade{position:absolute;inset:0;pointer-events:none;z-index:1;
-  --punct-step:clamp(24px,calc(38px * var(--s)),10vw);--punct-size:clamp(56px,calc(91px * var(--s)),134px)}
-.cascade-mark{position:absolute;left:calc(50% + var(--cx) * var(--punct-step));top:calc(53% + var(--cy) * var(--punct-size));
-  width:1em;margin-left:-.5em;text-align:center;color:#d9ddd6;font:700 var(--punct-size)/.85 thSans,sans-serif;
-  opacity:1;transform:none;transform-origin:70% 50%}
+/* ---------- the run of question marks ---------- */
 .why-end{display:inline-block;position:relative}
-.why-tail{display:flex;justify-content:flex-start;position:absolute;right:100%;bottom:.03em;
-  direction:rtl;align-items:flex-end;pointer-events:none;font-size:.40em;line-height:.9;letter-spacing:-.035em;color:#363635}
+.why-tail{display:flex;justify-content:flex-start;position:absolute;right:100%;bottom:.04em;
+  direction:rtl;align-items:flex-end;pointer-events:none;font-size:1em;line-height:.86;letter-spacing:-.03em;color:#1d1d1f}
 .why-tail span{display:block;opacity:1;transform:none}
-html.reduced .cascade-mark{transform:none;opacity:.63}
 html.reduced .why-end{transform:translateX(.63em)}
 html.reduced .why-tail span{transform:none;opacity:1}
 /* ---------- reduced motion ---------- */
@@ -617,7 +644,6 @@ var HERO_PHOTO = "";
 </section>
 
 <section class="sec why" id="why">
-  <div class="cascade" id="cascade" aria-hidden="true"></div>
   <span class="wm wm1" aria-hidden="true">؟</span>
   <span class="wm wm2" aria-hidden="true">؟</span>
   <div class="col">
@@ -636,6 +662,7 @@ var HERO_PHOTO = "";
 
 <section class="sec contact" id="contact">
   <div class="col">
+    <div class="ctext">
     <p class="kick" id="kick"></p>
     <h2 class="ctitle" id="ctitle"></h2>
     <div class="direct" aria-label="تواصل مباشر">
@@ -648,6 +675,8 @@ var HERO_PHOTO = "";
         <span class="lbl">تيك توك<span class="hnd">@aliadelvscode</span></span><span class="arw" aria-hidden="true">↖</span>
       </a>
     </div>
+    </div>
+    <div class="cform">
     <p class="orline">أو ابعت رسالة من هنا</p>
     <div class="inquiry" aria-label="جهّز رسالة عن مشروعك">
       <label>الإيميل<input id="briefEmail" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" maxlength="254"></label>
@@ -656,6 +685,7 @@ var HERO_PHOTO = "";
       <p class="note" id="note" role="status"></p>
       <button type="button" class="copyalt" id="copyAlt">انسخ الرسالة بدل ما تفتح واتساب</button>
       <textarea id="briefDraft" class="draft" aria-label="مسودة رسالتك" readOnly hidden></textarea>
+    </div>
     </div>
   </div>
 </section>
@@ -857,6 +887,8 @@ var ASSETS_KF = {
 
   document.getElementById("kick").textContent = "تواصل مع علي عادل";
   document.getElementById("ctitle").innerHTML = "بتفكر في موقع؟<br>احكيلي عنه.";
+  document.getElementById("kline").textContent = C.kalamni.line;
+  document.getElementById("ksub").textContent = C.kalamni.sub;
   var noteEl = document.getElementById("note");
   var waAnchor = document.querySelector(".dlink.wa");
   var WA_URL = waAnchor ? waAnchor.href : "";
@@ -1243,110 +1275,23 @@ var ASSETS_KF = {
   });
 
   var kfield = document.getElementById("kfield");
-  var KF = [
-    ["next",    -100, -65, 30, 1.10, 1],
-    ["caustics",  44, -69, 30, 0.65, 1],
-    ["chrome",   106, -61, 30, 1.35, 1],
-    ["github",   -52,  58, 30, 0.80, 1]
-  ];
-  KF.forEach(function (f) {
+  /* the same four tiles, scattered around the line at mixed sizes and depths */
+  var KF = ["github", "next", "caustics", "chrome", "next", "chrome", "github", "caustics", "next", "github"];
+  var KD = [1.00, 0.70, 1.30, 0.80, 0.90, 1.20, 1.10, 0.75, 1.35, 0.95];
+  KF.forEach(function (key, i) {
     var el = document.createElement("span");
-    el.className = "kf " + (f[5] ? "front" : "back");
-    el.style.width = "calc(" + f[3] + "px * var(--s))";
-    el.style.height = "calc(" + f[3] + "px * var(--s))";
-    el.setAttribute("data-d", f[4]);
-    el.setAttribute("data-ox", f[1]);
-    el.setAttribute("data-oy", f[2]);
+    el.className = "kf front k" + (i + 1);
+    el.setAttribute("data-d", KD[i]);
     var im = document.createElement("img");
-    im.src = ASSETS_KF[f[0]];
+    im.src = ASSETS_KF[key];
     im.alt = "";
     el.appendChild(im);
     kfield.appendChild(el);
   });
 
-  /* The scatter is decoration around the sentence, never on it: every icon is placed
-     in the free band above or below the text block, clear of the words and the pill.
-     One read of the text rects, then writes only; runs on load and on refresh. */
-  function placeKfield() {
-    var sec = document.querySelector(".kalamni");
-    if (!sec || !kfield.children.length) return;
-    var sr = sec.getBoundingClientRect();
-    if (!sr.width) return;
-    var tL = Infinity, tR = -Infinity, tT = Infinity, tB = -Infinity;
-    ["kline", "ksub", "ringToggle"].forEach(function (id) {
-      var e = document.getElementById(id);
-      if (!e) return;
-      var r = e.getBoundingClientRect();
-      tL = Math.min(tL, r.left - sr.left); tR = Math.max(tR, r.right - sr.left);
-      tT = Math.min(tT, r.top - sr.top);   tB = Math.max(tB, r.bottom - sr.top);
-    });
-    if (!isFinite(tL)) return;
-    var W = sr.width, H = sr.height, gap = 12;
-    var els = [].slice.call(kfield.children);
-    var sizes = els.map(function (e) { return e.offsetWidth || 20; });
-    var maxS = Math.max.apply(null, sizes);
-    var bandTop = { a: 0, b: tT - gap }, bandBot = { a: tB + gap, b: H };
-    function fits(b) { return b.b - b.a >= maxS + 4; }
-    function row(band) {
-      var tot = 0;
-      sizes.forEach(function (v) { tot += v; });
-      var n = els.length;
-      var g = Math.max(6, Math.min(28, (W - 24 - tot) / Math.max(1, n - 1)));
-      var x = (W - (tot + g * (n - 1))) / 2;
-      var cy = (band.a + band.b) / 2;
-      els.forEach(function (el, i) {
-        el.style.display = "";
-        el.style.left = x.toFixed(1) + "px";
-        el.style.top = (cy - sizes[i] / 2).toFixed(1) + "px";
-        x += sizes[i] + g;
-      });
-    }
-    function columns() {
-      var left = [], right = [];
-      els.forEach(function (el, i) {
-        var ox = parseFloat(el.getAttribute("data-ox")) || 0;
-        (ox < 0 ? left : right).push(i);
-      });
-      function put(idxs, side) {
-        var n = idxs.length;
-        if (!n) return;
-        var tot = 0, gapY = 10, drift = 14;
-        idxs.forEach(function (i) { tot += sizes[i]; });
-        var need = tot + gapY * (n - 1);
-        var y = Math.max(0, (H - need) / 2);
-        idxs.forEach(function (i) {
-          var el = els[i], sz = sizes[i];
-          var x = side < 0 ? Math.max(4, tL - sz - 14) : Math.min(W - sz - 4, tR + 14);
-          el.style.display = "";
-          el.style.left = x.toFixed(1) + "px";
-          el.style.top = Math.max(drift, Math.min(H - sz - drift, y)).toFixed(1) + "px";
-          y += sz + gapY;
-        });
-      }
-      put(left, -1); put(right, 1);
-    }
-    if (fits(bandTop)) row(bandTop);
-    else if (fits(bandBot)) row(bandBot);
-    else columns();
-  }
-
-  var whyPunctuation = document.getElementById("cascade");
-  [
-    {right:-1.0,y:-.12,count:4},
-    {right: 3.5,y:.53,count:8},
-    {right: 3.04,y:1.16,count:8}
-  ].forEach(function (row) {
-    for (var col = 0; col < row.count; col++) {
-      var mark = document.createElement("span");
-      mark.className = "cascade-mark";
-      mark.textContent = "؟";
-      mark.style.cssText = "--cx:" + (row.right - col) + ";--cy:" + row.y;
-      whyPunctuation.appendChild(mark);
-    }
-  });
 
   var whyTail = document.querySelector(".why-tail");
-  for (var qn = 0; qn < 8; qn++) {
+  for (var qn = 0; qn < 26; qn++) {
     var qTailMark = document.createElement("span");
     qTailMark.textContent = "؟";
     whyTail.appendChild(qTailMark);
@@ -1578,7 +1523,6 @@ var ASSETS_KF = {
       if (maxw > avail) wl.style.fontSize = (base * (avail / maxw)).toFixed(2) + "px";
     }
 
-    placeKfield();
     sizeHero();
   }
   measure();
@@ -1668,25 +1612,14 @@ var ASSETS_KF = {
     yPercent: function (i) { return i ? -9 : 13; }, ease: "none",
     scrollTrigger: { trigger: "#why", start: "top bottom", end: "bottom top", scrub: 0.6 }
   });
-  var cascadeMarks = [];
-  var tailMarks = [];
-  var tailOffset = [7,17,30,46,59];
-  var tailCuts = [0,1,2,4,6,8];
+  var tailMarks = [].slice.call(document.querySelectorAll(".why-tail span"));
   var cascade = gsap.timeline({paused:true, repeat:-1});
-  [.14,.58,1.02,1.46,1.90].forEach(function (step, beat) {
-    cascade.call(playQuestionPop, null, step);
-    cascade.to(cascadeMarks.slice(beat * 4, beat * 4 + 4), {
-      opacity:.76, scale:1, y:0, duration:.22, stagger:.040, ease:"power2.out"
-    }, step);
-    cascade.to(tailMarks.slice(tailCuts[beat], tailCuts[beat+1]), {
-      opacity:1, scale:1, y:0, duration:.18, stagger:.035, ease:"power2.out"
-    }, step);
-    cascade.to(".why-end", {x:function () {
-      return tailOffset[beat] / 86 * parseFloat(getComputedStyle(document.getElementById("whyline")).fontSize);
-    }, duration:.22, ease:"power1.out"}, step);
-  });
-  cascade.to(cascadeMarks.concat(tailMarks), {opacity:0, duration:.42, ease:"power1.inOut"}, 3.12);
-  cascade.to(".why-end", {x:0, duration:.48, ease:"power1.inOut"}, 3.12);
+  /* the run of question marks grows out of وقت one mark at a time, then clears */
+  cascade.set(tailMarks, {opacity:0}, 0);
+  cascade.call(playQuestionPop, null, .12);
+  cascade.call(playQuestionPop, null, 1.35);
+  cascade.to(tailMarks, {opacity:1, duration:.15, stagger:.020, ease:"power1.out"}, .05);
+  cascade.to(tailMarks, {opacity:0, duration:.40, ease:"power1.inOut"}, 2.70);
   var cascadeInView = false;
   function manageCascade(active) {
     if (cascadeInView === active) return;

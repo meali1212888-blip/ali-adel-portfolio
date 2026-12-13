@@ -75,6 +75,9 @@ body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:
 html.reduced .cap-label{opacity:1}
 html.reduced .caps{margin-bottom:60px}
 .slot{width:calc(70px * var(--s));height:calc(70px * var(--s));margin:0 auto;max-width:100%}
+/* the projects section only: casual copying stops, the look does not change */
+#folders .fcard,#folders .fcard *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#folders img{-webkit-user-drag:none}
 /* ---------- letter rows ---------- */
 .names{--nt:min(19vw,11.5vh);--nt:min(19vw,11.5svh);grid-area:auto;position:absolute;inset:0;width:auto;display:grid;gap:calc(.21 * var(--nt));direction:rtl;align-content:start;padding:calc(25.8 * var(--nv)) 4vw 0 2.5vw}
 .nrow{display:flex;align-items:center;gap:6.4vw;direction:ltr}
@@ -2060,6 +2063,21 @@ ASSETS_KF.violet = ASSETS.violet;
   startFloat();
 
   installRingTrigger();
+
+  /* the projects section only: no context menu, no drag-save, no selection start, no copy */
+  (function () {
+    var folders = document.getElementById("folders");
+    if (!folders) return;
+    ["contextmenu", "dragstart", "selectstart"].forEach(function (type) {
+      folders.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+    });
+    folders.addEventListener("copy", function (e) {
+      var sel = document.getSelection ? document.getSelection() : null;
+      if (!sel || !sel.rangeCount) return;
+      var node = sel.getRangeAt(0).commonAncestorContainer;
+      if (node && folders.contains(node.nodeType === 1 ? node : node.parentNode)) e.preventDefault();
+    }, { passive: false });
+  })();
 
   addEventListener("resize", function () { sizeStage(); ScrollTrigger.refresh(); }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });

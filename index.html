@@ -99,6 +99,10 @@ html.reduced .caps{margin-bottom:60px}
 .sec{position:relative;background:#fafafa;overflow:hidden}
 .sec .col{width:calc(324px * var(--s));margin:0 auto;position:relative;z-index:2}
 .why{padding:calc(108px * var(--s)) 0 calc(148px * var(--s))}
+/* the marks screen is a screen of its own: one full viewport, centred, and it plays the moment
+   it lands, so the visitor never scrolls through it to bring the run in */
+.sec.why{min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:calc(90px * var(--s)) 0}
 .wm{position:absolute;font-family:thSans,sans-serif;font-weight:700;color:#efeeea;line-height:.78;
   pointer-events:none;user-select:none;z-index:0}
 .wm1{font-size:calc(248px * var(--s));top:calc(4px * var(--s));right:calc(-30px * var(--s))}
@@ -1790,7 +1794,7 @@ var ASSETS_KF = {
     gsap.set(tailMarks, {opacity:1});
     cascadePlayed = true;
   } else {
-    ScrollTrigger.create({trigger:"#whyline", start:"top 55%",end:"bottom 7%",onToggle:function(st){manageCascade(st.isActive);},onRefresh:function(st){manageCascade(st.isActive);}});
+    ScrollTrigger.create({trigger:"#why", start:"top top+=2",end:"bottom 7%",onToggle:function(st){manageCascade(st.isActive);},onRefresh:function(st){manageCascade(st.isActive);}});
   }
 
   /* ---------- the folder cards and the closing line arrive the same way ---------- */

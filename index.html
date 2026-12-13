@@ -419,6 +419,9 @@ html.reduced .ndef,.html.reduced .face.letter{opacity:1}
 html.reduced .face.icon{opacity:0}
 html.reduced .qword{color:#1d1d1f}
 html.reduced .qword .pre i,html.reduced .qword .qm i{transform:none}
+/* reduced motion: the four tool lines join the normal flow instead of sitting in the
+   full-stage overlay, so they cannot land on the sentence or the row */
+html.reduced .names{position:relative;inset:auto;width:100%;max-width:100%;padding:calc(6px * var(--s)) 4vw 0 2.5vw;margin-bottom:44px;align-content:start}
 
 /* one shell for all four: no leftover card styles */
 .fcard.fold{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;

@@ -35,6 +35,15 @@ body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:
 .statement{width:100%;margin:0;text-align:center;text-wrap:balance;
   font-size:calc(29px * var(--s));font-weight:500;line-height:1.85;color:#1d1d1f}
 .ln{display:block}
+/* the advert copy that replaced the opening sentence: same family, same centred column,
+   stepped down so four lines still read as one statement */
+.ln-lead{font-size:calc(30px * var(--s));line-height:1.5;font-weight:600;letter-spacing:-.01em}
+.ln-body{font-size:calc(18px * var(--s));line-height:1.7;font-weight:500;color:#5d6159;
+  margin-top:calc(10px * var(--s));max-width:46em;margin-inline:auto}
+.ln-price{font-size:calc(23px * var(--s));line-height:1.45;font-weight:600;position:relative;
+  margin-top:calc(16px * var(--s))}
+.ln-cta{font-size:calc(23px * var(--s));line-height:1.45;font-weight:500;
+  margin-top:calc(5px * var(--s))}
 .w{display:inline-block;transform-origin:50% 75%}
 .mark{font-family:instrument,sans-serif;font-weight:600;letter-spacing:-.045em;display:inline-block}
 
@@ -389,6 +398,9 @@ html.reduced .why-tail span{transform:none;opacity:1}
 html.reduced #story{height:auto!important}
 html.reduced .stage{position:relative;height:auto!important;display:block;padding:60px 18px}
 html.reduced .statement{display:block}
+/* the tiles wait in a hidden stash: they keep their own visibility so the flight can fade them in,
+   but they sit at zero opacity so nothing shows on the copy at rest */
+.tstash>.tile{visibility:visible;opacity:0}
 html.reduced .panel{margin-bottom:44px}
 html.reduced .caps,.html.reduced .names,html.reduced .qs{display:grid}
 html.reduced .ndef,.html.reduced .face.letter{opacity:1}
@@ -590,9 +602,10 @@ var HERO_PHOTO = "";
 {
   "nameLatin": "ALI",
   "sentence": [
-    ["أنا", "ALI", {"tile":0}, "أصمم", "مواقع"],
-    [{"tile":1}, "بأسرع", "وقت", "وبأقل"],
-    ["الأسعار،", "تبدأ", "من", "500ج", {"fine": "الأسعار دي للبرمجة فقط، من غير الاستضافة."}]
+    ["موقعك الإلكتروني الاحترافي جاهز خلال 24 ساعة"],
+    ["ابدأ حضورك أونلاين بموقع يعرض خدماتك بشكل واضح ويُسهّل على عملائك التواصل معك."],
+    ["الأسعار تبدأ من 499 جنيه"],
+    ["راسلنا الآن وابدأ تصميم موقعك"]
   ],
   "tools": [
     {"asset":"next", "caption":"بناء صفحات الويب",
@@ -790,9 +803,10 @@ var ASSETS_KF = {
   });
 
   var stmt = document.getElementById("statement");
-  C.sentence.forEach(function (line) {
+  var stmtLineClass = ["ln ln-lead", "ln ln-body", "ln ln-price", "ln ln-cta"];
+  C.sentence.forEach(function (line, li) {
     var ln = document.createElement("span");
-    ln.className = "ln";
+    ln.className = stmtLineClass[li] || "ln";
     line.forEach(function (tok, k) {
       if (k) ln.appendChild(document.createTextNode(" "));
       if (tok && tok.fine !== undefined) {
@@ -824,7 +838,9 @@ var ASSETS_KF = {
      keep their place in the sequence: they wait behind the first two and leave from there. */
   var stmtStash = document.createElement("div");
   stmtStash.className = "tstash";
-  stmtStash.style.cssText = "position:absolute;left:50%;top:50%;width:0;height:0;display:none;pointer-events:none";
+  /* the stash holds the tiles that are no longer inside the sentence. It stays hidden so they
+     cannot sit on the copy at rest; each tile becomes visible as its own flight starts. */
+  stmtStash.style.cssText = "position:absolute;left:50%;top:50%;width:0;height:0;display:none;pointer-events:none;visibility:hidden";
   stmt.parentNode.appendChild(stmtStash);
   tiles.forEach(function (t) { if (!t.el.parentNode) stmtStash.appendChild(t.el); });
 
@@ -1030,11 +1046,20 @@ var ASSETS_KF = {
   }
   labelRing();
   function unlockAudio(event) {
-    if (!event.isTrusted || (event.target && ringButton.contains(event.target))) return;
+    if (event.isTrusted === false) return;
+    if (event.target && ringButton.contains(event.target)) return;
     initAudio(true);
   }
-  ["touchend", "pointerup", "click", "keydown", "wheel"].forEach(function (type) {
+  /* a phone only lets audio start inside a real gesture, so every gesture is used:
+     touchstart fires first, before the finger has even lifted, and the rest stay as
+     backups for a mouse, a key, a wheel or a trackpad. */
+  ["touchstart", "touchend", "pointerdown", "pointerup", "click", "keydown", "wheel", "scroll"].forEach(function (type) {
     addEventListener(type, unlockAudio, {capture:true, passive:true});
+  });
+  /* coming back from the background can leave the context suspended: try again on the
+     next gesture, and straight away if the browser lets us */
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && actx && actx.state !== "running") initAudio(true);
   });
   ringButton.addEventListener("click", function () {
     ringMuted = !ringMuted;
@@ -1043,15 +1068,24 @@ var ASSETS_KF = {
     if (!ringMuted) initAudio(true);
     else stopRing();
   });
+  /* one pop per mark, the way the reference does it: every mark starts its own copy of the
+     clip at .8s in, and the live voices are capped at twelve, the same cap the reference
+     keeps, so a run of sixty cannot pile up sources on a cheap phone */
+  var pops = new Set();
   function playQuestionPop() {
-    if (!questionBuffer || actx.state !== "running" || actx.currentTime - lastPop < .32) return;
-    lastPop = actx.currentTime;
+    if (!questionBuffer || !actx || actx.state !== "running" || document.hidden) return;
+    if (pops.size >= 12) {
+      var oldest = pops.values().next().value;
+      if (oldest) { try { oldest.stop(); } catch (_) {} pops.delete(oldest); }
+    }
     var source = actx.createBufferSource(), gain = actx.createGain();
     questionSource = source;
     source.buffer = questionBuffer;
     gain.gain.value = .24;
     source.connect(gain); gain.connect(actx.destination);
+    pops.add(source);
     source.onended = function () {
+      pops.delete(source);
       source.disconnect(); gain.disconnect();
       if (questionSource === source) questionSource = null;
       syncRing();
@@ -1059,7 +1093,11 @@ var ASSETS_KF = {
     source.start(0, .8);
   }
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && questionSource) { try { questionSource.stop(); } catch (_) {} }
+    if (document.hidden) {
+      pops.forEach(function (s) { try { s.stop(); } catch (_) {} });
+      pops.clear();
+      questionSource = null;
+    }
     syncRing();
   });
 
@@ -1595,8 +1633,10 @@ var ASSETS_KF = {
       duration: 1, ease: "power2.inOut"
     }, 0.24 + 0.035 * i);
   });
-  [2, 3].forEach(function (i) {
-    c.fromTo(icons[i], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.2 + 0.035 * i);
+  /* the sentence no longer carries the two inline tiles, so all four now fade in as they
+     take the grid instead of two of them starting inside the text */
+  [0, 1, 2, 3].forEach(function (i) {
+    c.fromTo(icons[i], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.06 + 0.035 * i);
   });
   c.to(capLabels, { opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" }, 1.35);
   master.add(c.timeScale(c.duration() / 1.25), 0.3);
@@ -1658,27 +1698,92 @@ var ASSETS_KF = {
     scrollTrigger: { trigger: "#why", start: "top bottom", end: "bottom top", scrub: 0.6 }
   });
   var tailMarks = [].slice.call(document.querySelectorAll(".why-tail span"));
+  var whySec = document.getElementById("why");
+  var whyLine = document.getElementById("whyline");
+  var whyEnd = whyLine.querySelector(".why-end");
+  /* the word sits where the type puts it; GSAP owns its x from here on */
+  gsap.set(whyEnd, {x: 0, force3D:false});
   var cascade = gsap.timeline({paused:true});
   /* the run is written one mark at a time and speeds up: the same step curve the reference uses,
-     .7 * .82^n seconds per mark, floored at 18ms, so the tail accelerates away off the left edge */
+     .7 * .82^n seconds per mark, floored at 18ms, so the tail accelerates away off the left edge.
+     The reference brings the line in first, then starts the first mark at 2.3s: same here. */
   cascade.set(tailMarks, {opacity:0}, 0);
-  var markAt = .45;
+  cascade.from(whyLine, {y:45, opacity:0, duration:.8, ease:"power3.out", immediateRender:false}, 0);
+  /* the word slides right as the run grows, by .8 of a mark per mark, and stops once its right
+     edge is one padding step from the section's right edge: the reference's own formula, read
+     off its code, applied to the same geometry */
+  function whySlide(n) {
+    var stage = whySec.getBoundingClientRect(), word = whyEnd.getBoundingClientRect();
+    var pad = Math.max(16, .015 * innerWidth);
+    var x = Number(gsap.getProperty(whyEnd, "x")) || 0;
+    var gap = Math.max(0, stage.right - (word.right - x) - pad);
+    var markW = tailMarks[0] ? tailMarks[0].offsetWidth : 0;
+    return Math.min(gap, (n + 1) * markW * .8);
+  }
+  /* each mark's slide is built by its own call so the index and the time are the ones
+     that mark owns, not the loop's last values */
+  function slideMark(idx, at, step) {
+    cascade.to(whyEnd, {x:function () { return whySlide(idx); },
+      duration:Math.min(.2, .85 * step), ease:"power1.out", force3D:false}, at);
+  }
+  var markAt = 2.3;
   for (var mi = 0; mi < tailMarks.length; mi++) {
+    var markStep = Math.max(.018, .7 * Math.pow(.82, mi));
     cascade.set(tailMarks[mi], {opacity:1}, markAt);
     cascade.call(playQuestionPop, null, markAt);
-    markAt += Math.max(.018, .7 * Math.pow(.82, mi));
+    slideMark(mi, markAt, markStep);
+    markAt += markStep;
+  }
+  /* the reference holds the page still while the run plays, so it cannot be scrolled past.
+     It is released when the last mark lands, and on anything that could leave it stuck. */
+  var lockY = 0, scrollLocked = false, lockTimer = 0;
+  function blockScroll(e) { e.preventDefault(); }
+  function blockKeys(e) {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].indexOf(e.key) >= 0) e.preventDefault();
+  }
+  function holdScroll() {
+    if (scrollLocked && Math.abs(scrollY - lockY) > 1) scrollTo(0, lockY);
+  }
+  function unlockScroll() {
+    if (!scrollLocked) return;
+    scrollLocked = false;
+    clearTimeout(lockTimer);
+    document.documentElement.style.overflowY = "";
+    document.documentElement.style.overscrollBehaviorY = "";
+    removeEventListener("touchmove", blockScroll, {passive:false});
+    removeEventListener("wheel", blockScroll, {passive:false});
+    removeEventListener("keydown", blockKeys);
+    removeEventListener("scroll", holdScroll, {passive:true});
+  }
+  function lockScroll() {
+    if (scrollLocked) return;
+    scrollLocked = true;
+    lockY = scrollY;
+    document.documentElement.style.overflowY = "hidden";
+    document.documentElement.style.overscrollBehaviorY = "none";
+    addEventListener("touchmove", blockScroll, {passive:false});
+    addEventListener("wheel", blockScroll, {passive:false});
+    addEventListener("keydown", blockKeys);
+    addEventListener("scroll", holdScroll, {passive:true});
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(unlockScroll, Math.ceil((markAt + 1.2) * 1000));
   }
   var cascadePlayed = false;
   function manageCascade(active) {
     if (!active || cascadePlayed || document.hidden) return;
     cascadePlayed = true;
+    lockScroll();
+    cascade.eventCallback("onComplete", unlockScroll);
     cascade.play(0);
   }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) unlockScroll(); });
+  addEventListener("pagehide", unlockScroll);
+  addEventListener("resize", unlockScroll);
   if (reduced) {
     gsap.set(tailMarks, {opacity:1});
     cascadePlayed = true;
   } else {
-    ScrollTrigger.create({trigger:"#whyline", start:"top 80%",end:"bottom 7%",onToggle:function(st){manageCascade(st.isActive);},onRefresh:function(st){manageCascade(st.isActive);}});
+    ScrollTrigger.create({trigger:"#whyline", start:"top 55%",end:"bottom 7%",onToggle:function(st){manageCascade(st.isActive);},onRefresh:function(st){manageCascade(st.isActive);}});
   }
 
   /* ---------- the folder cards and the closing line arrive the same way ---------- */

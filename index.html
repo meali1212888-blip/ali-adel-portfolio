@@ -67,11 +67,11 @@ body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:
 /* a slow drift inside the four glossy tiles, so the row is not dead while it sits.
    it moves the artwork inside the face, never the tile itself, so the scroll morph keeps
    full control of the tile and the two can never fight. */
-@keyframes idleDrift{0%{transform:translate3d(-1.6%,-1.2%,0) scale(1.06)}50%{transform:translate3d(1.6%,1.2%,0) scale(1.06)}100%{transform:translate3d(-1.6%,-1.2%,0) scale(1.06)}}
-.face img{animation:idleDrift 14s ease-in-out infinite}
-.nrow:nth-child(2) .face img,.cap:nth-child(2) .face img{animation-delay:-3.5s}
-.nrow:nth-child(3) .face img,.cap:nth-child(3) .face img{animation-delay:-7s}
-.nrow:nth-child(4) .face img,.cap:nth-child(4) .face img{animation-delay:-10.5s}
+@keyframes idleDrift{0%{transform:translate3d(-3.4%,-2.6%,0) scale(1.12)}50%{transform:translate3d(3.4%,2.6%,0) scale(1.12)}100%{transform:translate3d(-3.4%,-2.6%,0) scale(1.12)}}
+.face img{animation:idleDrift 11s ease-in-out infinite}
+.nrow:nth-child(2) .face img,.cap:nth-child(2) .face img{animation-delay:-2.8s}
+.nrow:nth-child(3) .face img,.cap:nth-child(3) .face img{animation-delay:-5.5s}
+.nrow:nth-child(4) .face img,.cap:nth-child(4) .face img{animation-delay:-8.2s}
 html.reduced .face img{animation:none}
 @media (prefers-reduced-motion:reduce){.face img{animation:none}}
 /* the letter tiles keep the plate and nothing else: no glow, no drop shadow */

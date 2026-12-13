@@ -315,7 +315,7 @@ html.reduced .caps{margin-bottom:60px}
   .folder{top:80px;height:206px}
   .paper{top:100px;height:194px}
 }
-@media(prefers-reduced-motion:reduce){.paper,.folder{transition:none}}
+@media(prefers-reduced-motion:reduce){.paper,.folder,.gc-sheet,.gc-flip,.gc-fan i{transition:none}}
   font-family:thSans,sans-serif;font-weight:700;font-size:11px;padding:5px 11px;border-radius:9px;
   box-shadow:0 6px 14px #00000055}
 /* ---------- كلمني دلوقتي ---------- */
@@ -382,11 +382,30 @@ html.reduced .qword .pre i,html.reduced .qword .qm i{transform:none}
 .fcard.dark .gc-backsheen{display:none}
 .gc-backsheen{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0) 22%),radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
-.gc-files{position:absolute;inset:0;z-index:5;pointer-events:none;clip-path:inset(0)}
+/* the folder opens the way the reference folder opens: the glass leans back on its bottom edge
+   and the papers inside rise out of the pocket, one 40ms beat per paper behind the one in front.
+   Values are the reference's own, in its 340x272 stage units (--u is one stage pixel). */
+.fcard.fold{--u:calc(var(--fh,272px) / 272);--lift:0px;--spread:0px;--fan:0deg;--stack:0px;--hinge:0deg}
+@media (hover:hover){
+  .fcard.fold:hover,.fcard.fold:focus-within{--hinge:-11deg;--lift:calc(-22 * var(--u))}
+}
+.fcard.fold.open{--hinge:-24deg;--lift:calc(-120 * var(--u));--spread:calc(12 * var(--u));--fan:5deg;--stack:calc(40 * var(--u))}
+@media (min-width:900px){
+  .fcard.fold.open{--lift:calc(-65 * var(--u));--fan:5deg;--stack:calc(46 * var(--u))}
+}
+.gc-files{position:absolute;inset:0;z-index:5;pointer-events:none;clip-path:inset(-62% -12% 0)}
 .gc-sheet{position:absolute;border-radius:16px;overflow:hidden;
   background:linear-gradient(180deg,#fff 0%,#f2f2f0 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(0,0,0,.10),0 22px 40px -12px rgba(10,12,20,.42)}
-.gc-sheet.one{left:8.2%;right:10%;top:23.1%;height:74.1%;transform:rotate(-1.2deg)}
+  transform-origin:50% 100%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(0,0,0,.10),0 22px 40px -12px rgba(10,12,20,.42);
+  transform:translate3d(calc(var(--jx,0px) + var(--slot,0) * var(--spread,0px)),calc(var(--lift,0px) + var(--depth,0) * var(--stack,0px) * -1),0) rotate(calc(var(--jr,0deg) + var(--slot,0) * var(--fan,0deg)));
+  transition:transform .75s cubic-bezier(.34,1.36,.5,1) calc(var(--depth,0) * 40ms),box-shadow .4s ease}
+.fcard.open .gc-sheet{pointer-events:auto}
+/* a paper you can tap lifts a little more under the finger, the way the reference's does */
+.fcard.open .gc-sheet:hover,.fcard.open .gc-sheet:focus-visible{--lift:calc(-138 * var(--u))}
+@media (min-width:900px){.fcard.open .gc-sheet:hover,.fcard.open .gc-sheet:focus-visible{--lift:calc(-83 * var(--u))}}
+.gc-sheet:focus-visible{outline:2px solid #e6f2df;outline-offset:3px}
+.gc-sheet.one{left:8.2%;right:10%;top:23.1%;height:74.1%;--jr:-1.2deg}
 /* dark paper inside the plain folders: same glass and same sheet geometry as the projects card,
    the sheet itself is dark so the front reads see-through instead of blank white */
 .fcard.dkin .gc-sheet{background:linear-gradient(180deg,#1a1c20 0%,#111317 58%,#0b0d10 100%);
@@ -409,9 +428,18 @@ html.reduced .qword .pre i,html.reduced .qword .qm i{transform:none}
 .gc-lines{position:absolute;left:14px;right:14px;top:calc(var(--cw,300px) * .109);display:flex;flex-direction:column;gap:9px}
 .gc-lines i{display:block;height:5px;border-radius:3px;background:rgba(24,24,27,.08)}
 .gc-lines i:first-child{height:9px;margin-bottom:4px;background:rgba(24,24,27,.14)}
-.gc-front{position:absolute;left:0;right:0;top:27.2%;height:72.8%;z-index:10;clip-path:url(#gcf);
-  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
-  transform-origin:50% 100%;transform:perspective(760px) rotateX(0deg)}
+.gc-flip{position:absolute;left:0;right:0;top:27.2%;height:72.8%;z-index:10;
+  transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--hinge));
+  transition:transform .8s cubic-bezier(.34,1.36,.5,1)}
+.gc-front{position:absolute;inset:0;clip-path:url(#gcf);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+/* the whole folder is the button; once it is open the button is only the glass,
+   so the paper standing out of the pocket can be tapped */
+.gc-hit{position:absolute;left:0;right:0;top:0;bottom:0;z-index:12;display:block;padding:0;margin:0;
+  border:0;background:none;cursor:pointer;font:inherit;color:inherit;
+  -webkit-tap-highlight-color:transparent}
+.fcard.open .gc-hit{top:27.2%}
+.gc-hit:focus-visible{outline:2px solid #e6f2df;outline-offset:4px}
 .gc-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.5) 42%,rgba(252,252,252,.93) 100%)}
 .fcard.dark .gc-tint{background:linear-gradient(180deg,rgba(18,18,20,.18) 0%,rgba(14,14,16,.62) 46%,rgba(8,8,10,.94) 100%)}
 .gc-spec{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.9;
@@ -429,6 +457,8 @@ html.reduced .qword .pre i,html.reduced .qword .qm i{transform:none}
 /* dark tools card: fanned app tiles behind the front, title, pills, icon row */
 .gc-fan{position:absolute;inset:0;z-index:6;pointer-events:none}
 .gc-fan i{position:absolute;top:8%;width:26%;height:36%;border-radius:24px;overflow:hidden;
+  translate:calc(var(--i,0) * var(--fanx,0px)) 0;
+  transition:translate .5s cubic-bezier(.34,1.36,.5,1);
   box-shadow:0 16px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
 .gc-fan i img{width:118%;height:118%;object-fit:contain;display:block;margin:-9% auto 0;filter:none}
 .gc-tools{position:absolute;inset:0;z-index:2;direction:rtl}
@@ -445,17 +475,33 @@ html.reduced .qword .pre i,html.reduced .qword .qm i{transform:none}
 .gc-rounds b{display:grid;place-items:center;width:calc(var(--cw,300px) * .0535);height:calc(var(--cw,300px) * .0535);
   border-radius:calc(var(--cw,300px) * .017);overflow:hidden;background:#171719}
 .gc-rounds img{width:56%;height:56%;object-fit:contain;display:block}
-.gc-two{position:absolute;inset:0}
-.gc-two img{position:absolute;object-fit:cover;object-position:50% 0;display:block;border-radius:calc(var(--cw,300px) * .02);box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 0 3px rgba(20,25,20,.22),0 6px 14px rgba(10,15,10,.12)}
-.gc-two img.watch{background:linear-gradient(145deg,#f4efe6,#e6dfd2)}
-.gc-two img.car{object-position:50% 58%;background:#171616}
-.gc-sheet.one.proj{top:20%;height:60%;left:8.2%;right:10%;transform:rotate(-1.2deg)}
-.gc-sheet.one.proj .gc-two{top:0;left:0;right:0;bottom:0;height:auto;padding:0}
-.gc-two img.watches{left:34%;right:auto;top:8%;bottom:auto;width:64%;height:88%;object-fit:cover;object-position:50% 46%;transform:rotate(1.4deg);z-index:1}
-.gc-two img.car{left:2%;right:auto;top:2%;bottom:auto;width:62%;height:96%;object-fit:cover;object-position:50% 18%;transform:rotate(-2.6deg);z-index:2}
-.gc-sheet.proj{top:4.5%;height:92%;left:8.2%;right:10%;transform:rotate(-1.2deg)}
-.gc-sheet.proj .gc-sheet-head{top:8px}
-.gc-sheet.proj .gc-two{top:calc(var(--cw,300px) * .072)}
+/* the two project covers keep the place and the tilt they had inside one sheet, and are now
+   two papers of their own, each with its name and its own link */
+.gc-sheet.proj{top:20%;left:8.2%;right:10%;height:60%;border-radius:calc(var(--cw,300px) * .02);
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 0 3px rgba(20,25,20,.22),0 6px 14px rgba(10,15,10,.12)}
+.gc-sheet.proj.car{left:9.8%;right:auto;top:21.2%;width:50.7%;height:57.6%;--jr:-3.8deg;--slot:-1;--depth:0;z-index:2}
+.gc-sheet.proj.watches{left:36%;right:auto;top:24.8%;width:52.4%;height:52.8%;--jr:.2deg;--slot:1;--depth:1;z-index:1}
+.gc-sheet.proj .gc-sheet-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;top:0}
+.gc-sheet.proj.car .gc-sheet-art{object-position:50% 18%;background:#171616}
+.gc-sheet.proj.watches .gc-sheet-art{object-position:50% 46%;background:linear-gradient(145deg,#f4efe6,#e6dfd2)}
+.gc-sheet.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 38%)}
+.gc-sheet.proj .gc-sheet-head{top:7px;left:9px;right:9px;gap:6px;z-index:2}
+.gc-sheet.proj .gc-sheet-head i{background:#3f9c5f}
+.gc-sheet.proj .gc-sheet-head b{color:#fafafa;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* the name and its button belong to the open folder: they arrive with the paper */
+.gc-sheet.proj .gc-sheet-head i,.gc-sheet.proj .gc-sheet-head b,.gc-sheet.proj .gc-sheet-head .pgo{opacity:0;transition:opacity .2s ease}
+.fcard.open .gc-sheet.proj .gc-sheet-head i,.fcard.open .gc-sheet.proj .gc-sheet-head b,
+.fcard.open .gc-sheet.proj .gc-sheet-head .pgo{opacity:1;transition:opacity .18s ease .44s}
+.gc-sheet-head i{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#3f9c5f;align-self:center}
+.gc-sheet-head b{overflow:hidden;text-overflow:ellipsis;font-family:thSans,sans-serif;font-weight:700;
+  font-size:calc(var(--cw,300px) * .0300)}
+.gc-sheet-head .pgo{flex:0 0 auto;font-family:thSans,sans-serif;font-weight:700;
+  font-size:calc(var(--cw,300px) * .0268);line-height:1;color:#fff;background:#141414;
+  padding:calc(var(--cw,300px) * .011) calc(var(--cw,300px) * .024);border-radius:6px}
+/* the tools card answers the same tap: its tiles spread out a little */
+.gc-fan{--fanx:0px}
+.fcard.open .gc-fan{--fanx:calc(6 * var(--u))}
 
 /* ---------- per-word reveal: transform + opacity only, driven by IntersectionObserver ---------- */
 .wx{display:inline-block;opacity:0;transform:translate3d(0,.34em,0)}
@@ -512,9 +558,7 @@ var HERO_PHOTO = "";
   "sentence": [
     ["أنا", "ALI", {"tile":0}, "أصمم", "مواقع"],
     [{"tile":1}, "بأسرع", "وقت", "وبأقل"],
-    ["الأسعار،", "تبدأ", "من", "500ج", {"fine": "الأسعار دي للبرمجة فقط، من غير الاستضافة."}],
-    [{"tile":2}, "وتختلف", "حسب"],
-    ["طلب", "العميل", {"tile":3}]
+    ["الأسعار،", "تبدأ", "من", "500ج", {"fine": "الأسعار دي للبرمجة فقط، من غير الاستضافة."}]
   ],
   "tools": [
     {"asset":"next", "caption":"بناء صفحات الويب",
@@ -738,6 +782,14 @@ var ASSETS_KF = {
     });
     stmt.appendChild(ln);
   });
+
+  /* The sentence stops at the money line. The two icons that used to sit in the lines after it
+     keep their place in the sequence: they wait behind the first two and leave from there. */
+  var stmtStash = document.createElement("div");
+  stmtStash.className = "tstash";
+  stmtStash.style.cssText = "position:absolute;left:50%;top:50%;width:0;height:0;display:none;pointer-events:none";
+  stmt.parentNode.appendChild(stmtStash);
+  tiles.forEach(function (t) { if (!t.el.parentNode) stmtStash.appendChild(t.el); });
 
   var capsEl = document.getElementById("caps");
   C.tools.forEach(function (tool, i) {
@@ -981,20 +1033,22 @@ var ASSETS_KF = {
 
   /* ---------- the folder row: geometry and glass taken from the live reference ---------- */
   var ROW = [
-    { k: "projects", order: "3", label: "مشاريع", meta: "دوس تشوف المشروعين",
-      sheet: { name: "" },
-      sheets: [{ name: "", art: "watches" }, { name: "", art: "car" }] },
+    { k: "projects", order: "3", label: "مشاريع", meta: "دوس تشوف المشروعين", metaOpen: "اختار مشروع",
+      files: [
+        { art: "car", name: "موقع العربية", href: projectLinks.car },
+        { art: "watches", name: "موقع الساعات", href: projectLinks.watches }
+      ] },
     { k: "tools", order: "4", dark: true, label: "الأدوات اللي بيبني بيها",
       tools: [["next", "Next.js"], ["caustics", "VS Code"], ["chrome", "Figma"], ["github", "GitHub"]] },
     { k: "partners", order: "2", dkin: true, label: "+20 شريك نجاح", meta: "نفس اللي اشتغلوا معايا",
       sheet: { name: "شركاء النجاح", meta: "20+" }, lines: 3 },
-    { k: "idea", order: "1", dkin: true, label: "عندك فكرة؟", meta: "ابعت مشروعك على واتساب",
-      sheet: { name: "عندك فكرة؟", meta: "WA" }, lines: 3 }
+    { k: "idea", order: "1", dkin: true, label: "عندك فكرة؟", meta: "ابعت مشروعك على واتساب", metaOpen: "دوس تفتح واتساب",
+      sheet: { name: "عندك فكرة؟", meta: "WA" }, lines: 3, href: "https://wa.me/0c9q" }
   ];
 
   ROW.forEach(function (card) {
     var d = document.createElement("div");
-    d.className = "fcard fold" + (card.dark ? " dark" : "") + (card.sheets ? " proj" : "") + (card.dkin ? " dkin" : "");
+    d.className = "fcard fold" + (card.dark ? " dark" : "") + (card.dkin ? " dkin" : "");
     d.style.order = card.order;
     if (card.k) d.setAttribute("data-k", card.k);
 
@@ -1011,48 +1065,62 @@ var ASSETS_KF = {
 
     var files = document.createElement("div");
     files.className = "gc-files";
-    if (card.sheets) {
-      var sheet = document.createElement("div");
-      sheet.className = "gc-sheet one proj";
+    files.setAttribute("role", "list");
+    files.setAttribute("aria-label", "محتويات " + card.label);
+    files.inert = true;
+    files.setAttribute("inert", "");
+
+    /* the papers inside the pocket: each one is a link of its own once the folder is open */
+    (card.files || []).forEach(function (f) {
+      var sheet = document.createElement("a");
+      sheet.className = "gc-sheet proj " + f.art;
+      sheet.setAttribute("role", "listitem");
+      sheet.href = f.href;
+      sheet.target = "_blank";
+      sheet.rel = "noopener noreferrer";
       var head = document.createElement("div");
       head.className = "gc-sheet-head";
-      if (card.sheet.name) {
-        var nm = document.createElement("span");
-        nm.className = "gc-sheet-name";
-        nm.textContent = card.sheet.name;
-        var mt = document.createElement("span");
-        mt.className = "gc-sheet-meta";
-        mt.textContent = card.sheet.meta;
-        head.appendChild(nm);
-        head.appendChild(mt);
-        sheet.appendChild(head);
-      }
-      var two = document.createElement("div");
-      two.className = "gc-two";
-      (card.sheets || []).forEach(function (sh) {
-        var art = document.createElement("img");
-        art.className = "gc-sheet-art " + sh.art;
-        art.src = projectPreview[sh.art];
-        art.alt = "";
-        two.appendChild(art);
-      });
-      sheet.appendChild(two);
-      files.appendChild(sheet);
-    } else if (card.sheet) {
-      var sheet = document.createElement("div");
-      sheet.className = "gc-sheet one";
-      var head = document.createElement("div");
-      head.className = "gc-sheet-head";
-      var nm = document.createElement("span");
-      nm.className = "gc-sheet-name";
-      nm.textContent = card.sheet.name;
+      head.appendChild(document.createElement("i"));
+      var nm = document.createElement("b");
+      nm.textContent = f.name;
       head.appendChild(nm);
+      var go = document.createElement("span");
+      go.className = "pgo";
+      go.textContent = "افتح";
+      head.appendChild(go);
       sheet.appendChild(head);
+      var art = document.createElement("img");
+      art.className = "gc-sheet-art";
+      art.src = projectPreview[f.art];
+      art.alt = "";
+      sheet.appendChild(art);
+      files.appendChild(sheet);
+    });
+
+    var mm = null;
+    if (card.sheet) {
+      var one = document.createElement(card.href ? "a" : "div");
+      one.className = "gc-sheet one";
+      one.setAttribute("role", "listitem");
+      if (card.href) { one.href = card.href; one.target = "_blank"; one.rel = "noopener noreferrer"; }
+      var head2 = document.createElement("div");
+      head2.className = "gc-sheet-head";
+      var nm2 = document.createElement("span");
+      nm2.className = "gc-sheet-name";
+      nm2.textContent = card.sheet.name;
+      head2.appendChild(nm2);
+      if (card.sheet.meta) {
+        var mt2 = document.createElement("span");
+        mt2.className = "gc-sheet-meta";
+        mt2.textContent = card.sheet.meta;
+        head2.appendChild(mt2);
+      }
+      one.appendChild(head2);
       var lines = document.createElement("div");
       lines.className = "gc-lines";
       for (var li = 0; li < card.lines; li++) lines.appendChild(document.createElement("i"));
-      sheet.appendChild(lines);
-      files.appendChild(sheet);
+      one.appendChild(lines);
+      files.appendChild(one);
     }
     d.appendChild(files);
 
@@ -1067,6 +1135,7 @@ var ASSETS_KF = {
         t.style.left = (50 - wid[fi] / 2 + (fi - 1.5) * 11.5) + "%";
         t.style.background = brand[card.tools[fi][0]] || "#171719";
         t.style.width = wid[fi] + "%";
+        t.style.setProperty("--i", (fi - 1.5).toFixed(2));
         t.style.transform = "rotate(" + rot[fi] + "deg)";
         t.style.transformOrigin = "50% 120%";
         var ti = document.createElement("img");
@@ -1078,6 +1147,9 @@ var ASSETS_KF = {
       d.appendChild(fan);
     }
 
+    /* the glass sits in a frame of its own, so it can lean back with nothing but glass in it */
+    var flip = document.createElement("div");
+    flip.className = "gc-flip";
     var front = document.createElement("div");
     front.className = "gc-front";
     var tint = document.createElement("div");
@@ -1086,6 +1158,7 @@ var ASSETS_KF = {
     var spec = document.createElement("div");
     spec.className = "gc-spec";
     front.appendChild(spec);
+    flip.appendChild(front);
 
     if (card.dark) {
       var box = document.createElement("div");
@@ -1102,7 +1175,7 @@ var ASSETS_KF = {
         pills.appendChild(sp);
       });
       box.appendChild(pills);
-      front.appendChild(box);
+      flip.appendChild(box);
       var rounds = document.createElement("div");
       rounds.className = "gc-rounds";
       card.tools.forEach(function (tl) {
@@ -1113,22 +1186,59 @@ var ASSETS_KF = {
         b.appendChild(im);
         rounds.appendChild(b);
       });
-      front.appendChild(rounds);
+      flip.appendChild(rounds);
     } else {
       var label = document.createElement("div");
       label.className = "gc-label";
       var tt = document.createElement("span");
       tt.className = "gc-title";
       tt.textContent = card.label;
-      var mm = document.createElement("span");
+      mm = document.createElement("span");
       mm.className = "gc-meta";
       mm.textContent = card.meta;
       label.appendChild(tt);
       label.appendChild(mm);
-      front.appendChild(label);
+      flip.appendChild(label);
     }
-    d.appendChild(front);
+    d.appendChild(flip);
+
+    /* the whole folder is one button: tap it and the papers come out, tap it again and they go back */
+    var hit = document.createElement("button");
+    hit.type = "button";
+    hit.className = "gc-hit";
+    hit.setAttribute("aria-expanded", "false");
+    hit.setAttribute("aria-label", "افتح " + card.label);
+    var setOpen = function (open) {
+      d.classList.toggle("open", open);
+      hit.setAttribute("aria-expanded", open ? "true" : "false");
+      hit.setAttribute("aria-label", (open ? "اقفل " : "افتح ") + card.label);
+      files.inert = !open;
+      if (open) files.removeAttribute("inert"); else files.setAttribute("inert", "");
+      if (mm) mm.textContent = (open && card.metaOpen) ? card.metaOpen : card.meta;
+    };
+    d.__setOpen = setOpen;
+    hit.addEventListener("click", function () {
+      var open = !d.classList.contains("open");
+      closeFolders(d);
+      setOpen(open);
+    });
+    d.appendChild(hit);
     fcol.appendChild(d);
+  });
+
+  /* one folder open at a time, and Escape or a tap outside puts it back */
+  function closeFolders(except) {
+    [].slice.call(fcol.children).forEach(function (c) {
+      if (c !== except && c.__setOpen && c.classList.contains("open")) c.__setOpen(false);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.key === "Esc") closeFolders(null);
+  });
+  document.addEventListener("pointerdown", function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest("#foldersCol")) return;
+    closeFolders(null);
   });
 
   var kfield = document.getElementById("kfield");
@@ -1410,6 +1520,8 @@ var ASSETS_KF = {
     var sc = Math.min(iw0 / 430, (stage.clientHeight || 740) / 420, 2.4);
     sc = Math.max(1, sc);
     document.documentElement.style.setProperty("--s", sc.toFixed(4));
+    stmtStash.style.display = "block";
+    stmtStash.style.fontSize = getComputedStyle(stmt).fontSize;
     namesEl.style.minHeight = Math.round(stage.clientHeight * 0.60) + "px";
     qsEl.style.minHeight = Math.round(stage.clientHeight * 0.58) + "px";
     qWords.forEach(function (w, i) {
@@ -1441,6 +1553,16 @@ var ASSETS_KF = {
         qsc[i] = q.w / n.w;
       }
     }
+
+    /* the two icons that are not in the text any more start stacked behind the first two,
+       so the grid still fills with four and nothing appears out of nowhere */
+    [2, 3].forEach(function (i) {
+      var host = icons[i - 2].getBoundingClientRect();
+      var me = icons[i].getBoundingClientRect();
+      var dx = (host.left + host.width / 2) - (me.left + me.width / 2);
+      var dy = (host.top + host.height / 2) - (me.top + me.height / 2);
+      gsap.set(icons[i], { x: dx, y: dy, scale: 0.86, opacity: 0 });
+    });
 
     /* the display line is centred and never clipped: fit it to the frame */
     var wl = document.getElementById("whyline");
@@ -1482,6 +1604,9 @@ var ASSETS_KF = {
       scale: function () { return gsc[i]; },
       duration: 1, ease: "power2.inOut"
     }, 0.24 + 0.035 * i);
+  });
+  [2, 3].forEach(function (i) {
+    c.fromTo(icons[i], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.2 + 0.035 * i);
   });
   c.to(capLabels, { opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" }, 1.35);
   master.add(c.timeScale(c.duration() / 1.25), 0.3);

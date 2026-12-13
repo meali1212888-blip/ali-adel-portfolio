@@ -75,9 +75,11 @@ body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:
 html.reduced .cap-label{opacity:1}
 html.reduced .caps{margin-bottom:60px}
 .slot{width:calc(70px * var(--s));height:calc(70px * var(--s));margin:0 auto;max-width:100%}
-/* the projects section only: casual copying stops, the look does not change */
-#folders .fcard,#folders .fcard *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#folders img{-webkit-user-drag:none}
+/* the whole page: casual copying stops, the look does not change */
+html,body{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,video,canvas{-webkit-user-drag:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+@media print{body>*{display:none!important}}
 /* ---------- letter rows ---------- */
 .names{--nt:min(19vw,11.5vh);--nt:min(19vw,11.5svh);grid-area:auto;position:absolute;inset:0;width:auto;display:grid;gap:calc(.21 * var(--nt));direction:rtl;align-content:start;padding:calc(25.8 * var(--nv)) 4vw 0 2.5vw}
 .nrow{display:flex;align-items:center;gap:6.4vw;direction:ltr}
@@ -2064,18 +2066,38 @@ ASSETS_KF.violet = ASSETS.violet;
 
   installRingTrigger();
 
-  /* the projects section only: no context menu, no drag-save, no selection start, no copy */
+  /* the whole page: no context menu, no drag-save, no selection start, no copy or cut.
+     form fields keep their normal behaviour so the brief form still works. */
   (function () {
-    var folders = document.getElementById("folders");
-    if (!folders) return;
+    function inField(node) {
+      var el = node && (node.nodeType === 1 ? node : node.parentNode);
+      while (el && el !== document.documentElement) {
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable) return true;
+        el = el.parentNode;
+      }
+      return false;
+    }
     ["contextmenu", "dragstart", "selectstart"].forEach(function (type) {
-      folders.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener(type, function (e) {
+        if (inField(e.target)) return;
+        e.preventDefault();
+      }, { passive: false });
     });
-    folders.addEventListener("copy", function (e) {
-      var sel = document.getSelection ? document.getSelection() : null;
-      if (!sel || !sel.rangeCount) return;
-      var node = sel.getRangeAt(0).commonAncestorContainer;
-      if (node && folders.contains(node.nodeType === 1 ? node : node.parentNode)) e.preventDefault();
+    ["copy", "cut"].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        if (inField(e.target)) return;
+        var sel = document.getSelection ? document.getSelection() : null;
+        var node = sel && sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
+        if (inField(node)) return;
+        e.preventDefault();
+      }, { passive: false });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+      var k = e.key ? e.key.toLowerCase() : "";
+      if (k.length !== 1 || "spua".indexOf(k) < 0) return;
+      if (inField(e.target)) return;
+      e.preventDefault();
     }, { passive: false });
   })();
 

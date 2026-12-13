@@ -38,17 +38,18 @@ body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:
 /* the advert copy that replaced the opening sentence: same family, same centred column,
    stepped down so four lines still read as one statement */
 .ln-lead{font-size:calc(30px * var(--s));line-height:1.5;font-weight:600;letter-spacing:-.01em}
-.ln-body{font-size:calc(18px * var(--s));line-height:1.7;font-weight:500;color:#5d6159;
+.ln-body{font-size:calc(21px * var(--s));line-height:1.7;font-weight:500;color:#5d6159;
   margin-top:calc(10px * var(--s));max-width:46em;margin-inline:auto}
-.ln-price{font-size:calc(23px * var(--s));line-height:1.45;font-weight:600;position:relative;
+.ln-price{font-size:calc(25.2px * var(--s));line-height:1.45;font-weight:600;position:relative;
   margin-top:calc(16px * var(--s))}
-.ln-cta{font-size:calc(23px * var(--s));line-height:1.45;font-weight:500;
-  margin-top:calc(5px * var(--s))}
+.ln-price .fine{position:static;display:block;margin-top:calc(3px * var(--s));
+  font-size:calc(15.5px * var(--s));line-height:1.55;font-weight:500;color:#7c8078;letter-spacing:0}
+.ln-cta{font-size:calc(25.2px * var(--s));line-height:1.45;font-weight:500;
+  margin-top:calc(9px * var(--s))}
 /* on a desktop canvas the same block needs to fill the slot the old statement filled */
 @media (min-width:900px){
   .ln-lead{font-size:calc(36.4px * var(--s))}
-  .ln-body{font-size:calc(16.8px * var(--s));max-width:52em}
-  .ln-price,.ln-cta{font-size:calc(21px * var(--s))}
+  .ln-body{max-width:48em}
 }
 .w{display:inline-block;transform-origin:50% 75%}
 .mark{font-family:instrument,sans-serif;font-weight:600;letter-spacing:-.045em;display:inline-block}
@@ -610,7 +611,7 @@ var HERO_PHOTO = "";
   "sentence": [
     ["موقعك الإلكتروني الاحترافي جاهز خلال 24 ساعة"],
     ["ابدأ حضورك أونلاين بموقع يعرض خدماتك بشكل واضح ويُسهّل على عملائك التواصل معك."],
-    ["الأسعار تبدأ من 499 جنيه"],
+    ["الأسعار تبدأ من 499 جنيه", {"fine": "غير شامل سعر الاستضافة"}],
     ["راسلنا الآن وابدأ تصميم موقعك"]
   ],
   "tools": [

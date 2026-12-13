@@ -1215,6 +1215,7 @@ var ASSETS_KF = {
       files.inert = !open;
       if (open) files.removeAttribute("inert"); else files.setAttribute("inert", "");
       if (mm) mm.textContent = (open && card.metaOpen) ? card.metaOpen : card.meta;
+      if (typeof updateHint === "function") updateHint();
     };
     d.__setOpen = setOpen;
     hit.addEventListener("click", function () {
@@ -1409,7 +1410,7 @@ var ASSETS_KF = {
     }
     dodge = Math.min(dodge, 180);
     if (Math.abs(dodge - cur) > 0.5) scrollHint.style.setProperty("--hintdodge", dodge.toFixed(1) + "px");
-    var gone = y > 140 || (!!contactSec && contactSec.getBoundingClientRect().top < innerHeight - 8);
+    var gone = y > 140 || (!!fcol && !!fcol.querySelector(".fcard.open")) || (!!contactSec && contactSec.getBoundingClientRect().top < innerHeight - 8);
     if (gone === hintGone) return;
     hintGone = gone;
     scrollHint.classList.toggle("gone", gone);

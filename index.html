@@ -44,6 +44,12 @@ body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:
   margin-top:calc(16px * var(--s))}
 .ln-cta{font-size:calc(23px * var(--s));line-height:1.45;font-weight:500;
   margin-top:calc(5px * var(--s))}
+/* on a desktop canvas the same block needs to fill the slot the old statement filled */
+@media (min-width:900px){
+  .ln-lead{font-size:calc(28px * var(--s))}
+  .ln-body{font-size:calc(14px * var(--s))}
+  .ln-price,.ln-cta{font-size:calc(17.5px * var(--s))}
+}
 .w{display:inline-block;transform-origin:50% 75%}
 .mark{font-family:instrument,sans-serif;font-weight:600;letter-spacing:-.045em;display:inline-block}
 

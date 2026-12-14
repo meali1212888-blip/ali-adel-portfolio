@@ -184,19 +184,28 @@ html.reduced .names-dark{display:none}
 }
 
 /* ---------- navigation and inquiry ---------- */
-.quicknav{position:fixed;z-index:20;top:max(8px, env(safe-area-inset-top));left:50%;translate:-50% 0;
-  display:flex;align-items:center;gap:1px;padding:4px 18px;background:#111110;color:#f2f4ee;
-  border:1px solid #ffffff1f;border-radius:17px;box-shadow:0 2px 5px #0000002e,0 10px 24px #00000026;white-space:nowrap;
+/* the pill is one element: everything inside it is a multiple of --nvf, its own type size,
+   so the name, the links, their icons, the gaps and the padding grow together and the bar
+   keeps its proportions. on a narrow phone --nvf shrinks with the viewport so the pill still
+   fits between the two 14px margins instead of running off the screen. */
+.quicknav{--nvf:14.16px;--nvm:calc(var(--nvf) * 1.3206);position:fixed;z-index:20;top:max(8px, env(safe-area-inset-top));left:50%;translate:-50% 0;
+  display:flex;align-items:center;gap:calc(var(--nvf) * .0833);padding:calc(var(--nvf) * .3333) calc(var(--nvf) * 1.5);
+  background:#111110;color:#f2f4ee;
+  border:1px solid #ffffff1f;border-radius:calc(var(--nvf) * 1.4167);box-shadow:0 2px 5px #0000002e,0 10px 24px #00000026;white-space:nowrap;
   transition:opacity .21s ease}
 .quicknav.headline-passing{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.quicknav{transition:none}}
-.quicknav a{min-height:44px;padding:0 6px;display:flex;align-items:center;gap:5px;border-radius:13px;color:inherit;
-  text-decoration:none;font:700 12px/1 thSans,sans-serif;flex:0 0 auto}
+.quicknav a{min-height:calc(var(--nvf) * 3.6667);padding:0 calc(var(--nvf) * .5);display:flex;align-items:center;
+  gap:calc(var(--nvf) * .4167);border-radius:calc(var(--nvf) * 1.0833);color:inherit;text-decoration:none;
+  font-weight:700;font-family:thSans,sans-serif;font-size:var(--nvf);line-height:1;flex:0 0 auto}
 .quicknav a:hover,.quicknav a:focus-visible,.quicknav a[aria-current]{background:#dce5d7;color:#263729;outline:none}
-.quicknav .dico{width:20px;height:20px;flex:0 0 auto;display:block}
-.quicknav a.qlogo{width:auto;padding:0 9px;gap:0;justify-content:center}
-.quicknav .wordmark{height:22px;width:auto;display:block}
-@media (max-width:899px){.quicknav .wordmark{height:15px}.quicknav a.qlogo{padding:0 6px}}
+.quicknav .dico{width:calc(var(--nvf) * 1.6667);height:calc(var(--nvf) * 1.6667);flex:0 0 auto;display:block}
+.quicknav a.qlogo{width:auto;padding:0 calc(var(--nvf) * .75);gap:0;justify-content:center}
+.quicknav .wordmark{height:var(--nvm);width:auto;display:block}
+@media (max-width:899px){.quicknav{--nvf:min(13.56px, calc((100vw - 46px) * .0394737));
+    --nvm:min(12.75px, calc((100vw - 46px) * .0371));
+    padding:calc(var(--nvf) * .3333) 12px;gap:1px}
+  .quicknav a{padding:0 4px}.quicknav a.qlogo{padding:0 4px}}
 .quicknav a.qlogo:hover,.quicknav a.qlogo:focus-visible{background:#ffffff1f;color:inherit}
 /* ---------- scroll hint ---------- */
 .scrollhint{position:fixed;z-index:19;left:50%;translate:-50% calc(-1 * var(--hintdodge,0px));bottom:calc(18px + env(safe-area-inset-bottom));

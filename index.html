@@ -756,7 +756,7 @@ var HERO_PHOTO = "";
     <div class="cform">
     <p class="orline">أو ابعت رسالة من هنا</p>
     <div class="inquiry" aria-label="جهّز رسالة عن مشروعك">
-      <label>الإيميل<input id="briefEmail" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" maxlength="254"></label>
+      <label>اسمك<input id="briefName" type="text" dir="rtl" autocomplete="name" placeholder="اسمك إيه؟" maxlength="80"></label>
       <label>احكيلي عن موقعك<textarea id="briefMessage" rows="2" maxlength="1600" placeholder="الموقع لمين، ومحتاج يعرض إيه؟"></textarea></label>
       <a class="cta" id="briefAction" href="https://wa.me/0c9q" target="_blank" rel="noopener noreferrer"><span id="ctatext">ابعت على واتساب</span><span class="arw" aria-hidden="true">↖</span></a>
       <p class="note" id="note" role="status"></p>
@@ -981,11 +981,11 @@ ASSETS_KF.violet = ASSETS.violet;
   var waAnchor = document.querySelector(".dlink.wa");
   var WA_URL = waAnchor ? waAnchor.href : "";
   var briefAction = document.getElementById("briefAction");
-  var briefEmail = document.getElementById("briefEmail");
+  var briefName = document.getElementById("briefName");
   var briefMessage = document.getElementById("briefMessage");
   var briefDraft = document.getElementById("briefDraft");
   function briefBody() {
-    return (briefEmail.value.trim() ? "الإيميل: " + briefEmail.value.trim() + "\n\n" : "") + briefMessage.value.trim();
+    return (briefName.value.trim() ? "الاسم: " + briefName.value.trim() + "\n\n" : "") + briefMessage.value.trim();
   }
   /* The send control is a real link: the browser opens WhatsApp itself, so there is no
      popup handle that can come back null inside a hosted frame. */
@@ -993,19 +993,15 @@ ASSETS_KF.violet = ASSETS.violet;
   function syncBrief() {
     var body = briefBody();
     briefAction.href = body ? WA_URL + (WA_URL.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(body) : WA_URL;
-    if (noteEl.textContent === "اكتب نبذة عن الموقع الأول." || noteEl.textContent === "اكتب إيميل صحيح أو سيب الخانة فاضية.") {
+    if (noteEl.textContent === "اكتب نبذة عن الموقع الأول.") {
       noteEl.textContent = BRIEF_HINT;
     }
   }
-  briefEmail.addEventListener("input", syncBrief);
+  briefName.addEventListener("input", syncBrief);
   briefMessage.addEventListener("input", syncBrief);
   syncBrief();
   noteEl.textContent = BRIEF_HINT;
   briefAction.addEventListener("click", function (event) {
-    if (!briefEmail.checkValidity()) {
-      event.preventDefault();
-      noteEl.textContent = "اكتب إيميل صحيح أو سيب الخانة فاضية."; briefEmail.focus(); return;
-    }
     if (!briefMessage.value.trim()) {
       event.preventDefault();
       noteEl.textContent = "اكتب نبذة عن الموقع الأول."; briefMessage.focus(); return;

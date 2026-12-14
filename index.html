@@ -275,7 +275,12 @@ html.reduced .names-dark{display:none}
 /* ---------- the folder cards ---------- */
 #folders{position:relative;z-index:4;margin-top:0;padding:calc(22px * var(--s)) 16px calc(28px * var(--s));background:#1b261b;overflow-x:clip}
 .folders-col{display:grid;gap:12px;width:100%;max-width:425px;margin:0 auto}
+/* the cards are built by the script. until they land the column is empty, and an empty
+   column is what lets the whole page below it slide up. give it the height it will have:
+   four cards at 340:272 plus three 12px gaps, and one row of four from 900 up. */
+#foldersCol:empty{aspect-ratio:100/330}
 @media (min-width:900px){.folders-col{max-width:1400px;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+@media (min-width:900px){#foldersCol:empty{aspect-ratio:1400/270}}
 @media (max-width:899px){
   .fcard[data-k="projects"]{order:1!important}
   .fcard[data-k="partners"]{order:2!important}

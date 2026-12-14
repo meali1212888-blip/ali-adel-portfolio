@@ -20,6 +20,17 @@
 html{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
 :root{--nv:1vh;--nv:1svh;--s:1}
+/* ---------- small comforts: no grey tap flash on a phone, a visible ring for keyboard
+   users on the links that had none, a press on the nav and the contact pills, and the
+   dog lifting a hair under the pointer on a desktop ---------- */
+html{-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid #537761;outline-offset:3px}
+.heroPill:focus-visible{outline-color:#a9b79b}
+.dlink:active{transform:scale(.985)}
+.quicknav a:active{opacity:.72}
+@media (hover:hover){.hero-avatar{transition:transform .4s cubic-bezier(.2,.7,.3,1)}
+  .hero-avatar:hover{transform:translateX(-50%) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.hero-avatar{transition:none}.hero-avatar:hover{transform:translateX(-50%)}}
 html,body{margin:0;padding:0;background:#faf9f6;color:#2b211c}
 body{font-family:thSans,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 #story{position:relative;background:#faf9f6}

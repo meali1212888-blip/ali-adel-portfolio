@@ -545,24 +545,25 @@ html.reduced .names{position:relative;inset:auto;width:100%;max-width:100%;paddi
 /* the certificates card is the projects card: the same white photo prints, the same header with the
    name and the button, the same fan out of the pocket and the same motion. Four prints instead of two,
    each one carrying a certificate instead of a project screenshot. */
-/* four prints instead of two, so the fan is scaled to stay inside the card's own bounds: same slots,
-   depths, stagger and easing as مشاريع, a smaller lift and stack, and left-anchored geometry (the base
-   rule pins a sheet to the right edge in RTL, which pushed the stack off the right of the card). */
-.fcard[data-k="certs"] .gc-sheet.proj{right:auto;width:36%;height:32%;top:37%;border-radius:12px}
-.fcard[data-k="certs"] .gc-sheet.proj.c1{left:10%;--jr:-2.4deg;--slot:-1.5;--depth:3;z-index:4}
-.fcard[data-k="certs"] .gc-sheet.proj.c2{left:27%;top:38%;--jr:-0.8deg;--slot:-.5;--depth:2;z-index:3}
-.fcard[data-k="certs"] .gc-sheet.proj.c3{left:44%;top:39%;--jr:0.8deg;--slot:.5;--depth:1;z-index:2}
-.fcard[data-k="certs"] .gc-sheet.proj.c4{left:61%;top:40%;--jr:2.3deg;--slot:1.5;--depth:0;z-index:1}
-.fcard[data-k="certs"].open .gc-sheet.proj{top:37%}
-/* the outer two prints carry the bigger tilt, so their bounding boxes rise more;
-   lifting the two middle prints evens the four header bands */
-.fcard[data-k="certs"].open .gc-sheet.proj.c2,.fcard[data-k="certs"].open .gc-sheet.proj.c3{top:36.1%}
-.fcard[data-k="certs"].open{--lift:calc(-46 * var(--u));--stack:calc(16 * var(--u));--spread:0px;--fan:.5deg}
-.fcard[data-k="certs"].open .gc-sheet:hover,.fcard[data-k="certs"].open .gc-sheet:focus-visible{--lift:calc(-62 * var(--u))}
+/* the four prints are the projects' prints: the car and watches photos are 50.7% and 52.4% of the
+   card wide and about 55% tall, so these are too. Four of them at that size cannot sit side by side,
+   so they overlap into a fan that runs the full width of the card, outer prints tilted the most and
+   the whole stack lifted higher out of the pocket than the two-print fan was. Left-anchored geometry:
+   the base rule pins a sheet to the right edge in RTL, which pushed the stack off the right of the card. */
+.fcard[data-k="certs"] .gc-sheet.proj{right:auto;width:47%;height:56%;top:31%;border-radius:14px}
+.fcard[data-k="certs"] .gc-sheet.proj.c1{left:2.5%;--jr:-4deg;--slot:-1.5;--depth:3;z-index:4}
+.fcard[data-k="certs"] .gc-sheet.proj.c2{left:18%;top:32%;--jr:-1.4deg;--slot:-.5;--depth:2;z-index:3}
+.fcard[data-k="certs"] .gc-sheet.proj.c3{left:33.5%;top:33%;--jr:1.4deg;--slot:.5;--depth:1;z-index:2}
+.fcard[data-k="certs"] .gc-sheet.proj.c4{left:49%;top:34%;--jr:4deg;--slot:1.5;--depth:0;z-index:1}
+/* at rest the four sit down in the pocket and only their corners show through the glass; open, the
+   stack travels the whole height of the card so each print stands clear of the front, the way the
+   two project prints do */
+.fcard[data-k="certs"].open{--lift:calc(-84 * var(--u));--stack:calc(14 * var(--u));--spread:0px;--fan:.7deg}
+.fcard[data-k="certs"].open .gc-sheet:hover,.fcard[data-k="certs"].open .gc-sheet:focus-visible{--lift:calc(-98 * var(--u))}
 /* a certificate is white on white, so its header band is a white scrim with dark text instead of the
    dark scrim the project screenshots need */
 .fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head{top:1px;left:12px;right:12px;gap:6px;align-items:center;height:auto;justify-content:flex-start}
-.fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head b{line-height:1;font-size:calc(var(--cw,300px) * .0286)}
+.fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head b{line-height:1;font-size:calc(var(--cw,300px) * .0320)}
 .fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head .pgo{display:none}
 /* the certificate is mounted on the dark print, the way a photo sits on the project prints:
    the image is inset under the name band and never tinted or filtered */

@@ -550,16 +550,16 @@ html.reduced .names{position:relative;inset:auto;width:100%;max-width:100%;paddi
    so they overlap into a fan that runs the full width of the card, outer prints tilted the most and
    the whole stack lifted higher out of the pocket than the two-print fan was. Left-anchored geometry:
    the base rule pins a sheet to the right edge in RTL, which pushed the stack off the right of the card. */
-.fcard[data-k="certs"] .gc-sheet.proj{right:auto;width:47%;height:56%;top:31%;border-radius:14px}
+.fcard[data-k="certs"] .gc-sheet.proj{right:auto;width:47%;height:56%;top:9%;border-radius:14px}
 .fcard[data-k="certs"] .gc-sheet.proj.c1{left:2.5%;--jr:-4deg;--slot:-1.5;--depth:3;z-index:4}
-.fcard[data-k="certs"] .gc-sheet.proj.c2{left:18%;top:32%;--jr:-1.4deg;--slot:-.5;--depth:2;z-index:3}
-.fcard[data-k="certs"] .gc-sheet.proj.c3{left:33.5%;top:33%;--jr:1.4deg;--slot:.5;--depth:1;z-index:2}
-.fcard[data-k="certs"] .gc-sheet.proj.c4{left:49%;top:34%;--jr:4deg;--slot:1.5;--depth:0;z-index:1}
-/* at rest the four sit down in the pocket and only their corners show through the glass; open, the
-   stack travels the whole height of the card so each print stands clear of the front, the way the
-   two project prints do */
-.fcard[data-k="certs"].open{--lift:calc(-84 * var(--u));--stack:calc(14 * var(--u));--spread:0px;--fan:.7deg}
-.fcard[data-k="certs"].open .gc-sheet:hover,.fcard[data-k="certs"].open .gc-sheet:focus-visible{--lift:calc(-98 * var(--u))}
+.fcard[data-k="certs"] .gc-sheet.proj.c2{left:18%;top:10%;--jr:-1.4deg;--slot:-.5;--depth:2;z-index:3}
+.fcard[data-k="certs"] .gc-sheet.proj.c3{left:33.5%;top:11%;--jr:1.4deg;--slot:.5;--depth:1;z-index:2}
+.fcard[data-k="certs"] .gc-sheet.proj.c4{left:49%;top:12%;--jr:4deg;--slot:1.5;--depth:0;z-index:1}
+/* at rest the four stand a little way out of the pocket so a band of each certificate reads above the
+   glass, the way the car photo does in مشاريع; open, the stack rises the rest of the way so each print
+   stands clear of the front */
+.fcard[data-k="certs"].open{--lift:calc(-34 * var(--u));--stack:calc(14 * var(--u));--spread:0px;--fan:.7deg}
+.fcard[data-k="certs"].open .gc-sheet:hover,.fcard[data-k="certs"].open .gc-sheet:focus-visible{--lift:calc(-48 * var(--u))}
 /* a certificate is white on white, so its header band is a white scrim with dark text instead of the
    dark scrim the project screenshots need */
 .fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head{top:1px;left:12px;right:12px;gap:6px;align-items:center;height:auto;justify-content:flex-start}

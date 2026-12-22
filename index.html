@@ -283,7 +283,7 @@ html.reduced .names-dark{display:none}
 @media (min-width:900px){#foldersCol:empty{aspect-ratio:1400/270}}
 @media (max-width:899px){
   .fcard[data-k="projects"]{order:1!important}
-  .fcard[data-k="partners"]{order:2!important}
+  .fcard[data-k="certs"]{order:2!important}
   .fcard[data-k="idea"]{order:3!important}
   .fcard[data-k="tools"]{order:4!important}
 }
@@ -542,6 +542,38 @@ html.reduced .names{position:relative;inset:auto;width:100%;max-width:100%;paddi
 .gc-lines{position:absolute;left:14px;right:14px;top:calc(var(--cw,300px) * .109);display:flex;flex-direction:column;gap:9px}
 .gc-lines i{display:block;height:5px;border-radius:3px;background:rgba(24,24,27,.08)}
 .gc-lines i:first-child{height:9px;margin-bottom:4px;background:rgba(24,24,27,.14)}
+/* the certificates card is the projects card: the same white photo prints, the same header with the
+   name and the button, the same fan out of the pocket and the same motion. Four prints instead of two,
+   each one carrying a certificate instead of a project screenshot. */
+/* four prints instead of two, so the fan is scaled to stay inside the card's own bounds: same slots,
+   depths, stagger and easing as مشاريع, a smaller lift and stack, and left-anchored geometry (the base
+   rule pins a sheet to the right edge in RTL, which pushed the stack off the right of the card). */
+.fcard[data-k="certs"] .gc-sheet.proj{right:auto;width:36%;height:32%;top:37%;border-radius:12px}
+.fcard[data-k="certs"] .gc-sheet.proj.c1{left:10%;--jr:-2.4deg;--slot:-1.5;--depth:3;z-index:4}
+.fcard[data-k="certs"] .gc-sheet.proj.c2{left:27%;top:38%;--jr:-0.8deg;--slot:-.5;--depth:2;z-index:3}
+.fcard[data-k="certs"] .gc-sheet.proj.c3{left:44%;top:39%;--jr:0.8deg;--slot:.5;--depth:1;z-index:2}
+.fcard[data-k="certs"] .gc-sheet.proj.c4{left:61%;top:40%;--jr:2.3deg;--slot:1.5;--depth:0;z-index:1}
+.fcard[data-k="certs"].open .gc-sheet.proj{top:37%}
+/* the outer two prints carry the bigger tilt, so their bounding boxes rise more;
+   lifting the two middle prints evens the four header bands */
+.fcard[data-k="certs"].open .gc-sheet.proj.c2,.fcard[data-k="certs"].open .gc-sheet.proj.c3{top:36.1%}
+.fcard[data-k="certs"].open{--lift:calc(-46 * var(--u));--stack:calc(16 * var(--u));--spread:0px;--fan:.5deg}
+.fcard[data-k="certs"].open .gc-sheet:hover,.fcard[data-k="certs"].open .gc-sheet:focus-visible{--lift:calc(-62 * var(--u))}
+/* a certificate is white on white, so its header band is a white scrim with dark text instead of the
+   dark scrim the project screenshots need */
+.fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head{top:1px;left:12px;right:12px;gap:6px;align-items:center;height:auto;justify-content:flex-start}
+.fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head b{line-height:1;font-size:calc(var(--cw,300px) * .0286)}
+.fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-head .pgo{display:none}
+/* the certificate is mounted on the dark print, the way a photo sits on the project prints:
+   the image is inset under the name band and never tinted or filtered */
+.fcard[data-k="certs"] .gc-sheet.proj .gc-sheet-art{
+  top:calc(var(--cw,300px) * .050);right:calc(var(--cw,300px) * .026);bottom:calc(var(--cw,300px) * .026);left:calc(var(--cw,300px) * .026);
+  width:auto;height:auto;margin:auto;
+  max-width:calc(100% - var(--cw,300px) * .052);max-height:calc(100% - var(--cw,300px) * .076);
+  object-fit:contain;object-position:50% 50%;background:transparent}
+/* a certificate is white on a white folder, so its print gets a touch more edge than the project
+   screenshots need; the geometry and the motion are the reference's own */
+.fcard[data-k="certs"] .gc-sheet.proj{background:linear-gradient(180deg,#22252b 0%,#14161a 55%,#0b0d10 100%);box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3px rgba(20,25,20,.26),0 8px 18px -6px rgba(10,15,10,.22)}
 .gc-flip{position:absolute;left:0;right:0;top:27.2%;height:72.8%;z-index:10;
   transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--hinge));
   transition:transform .8s cubic-bezier(.34,1.36,.5,1)}
@@ -1299,8 +1331,13 @@ ASSETS_KF.violet = ASSETS.violet;
       ] },
     { k: "tools", order: "4", dark: true, label: "الأدوات اللي بيبني بيها",
       tools: [["next", "Next.js"], ["caustics", "VS Code"], ["chrome", "Figma"], ["github", "GitHub"]] },
-    { k: "partners", order: "2", dkin: true, label: "+20 شريك نجاح", meta: "نفس اللي اشتغلوا معايا",
-      sheet: { name: "شركاء النجاح", meta: "20+" }, lines: 3 },
+    { k: "certs", order: "2", dkin: true, label: "شهاداتي", meta: "4 شهادات معتمدة", metaOpen: "دوس تفتح الشهادة",
+      files: [
+        { cls: "c1", src: "assets/certs/react-t.webp", href: "assets/certs/react.webp", name: "رياكت", alt: "شهادة HackerRank في رياكت" },
+        { cls: "c2", src: "assets/certs/js-t.webp", href: "assets/certs/js.webp", name: "جافا سكريبت", alt: "شهادة HackerRank في جافا سكريبت" },
+        { cls: "c3", src: "assets/certs/hp-t.webp", href: "assets/certs/hp.webp", name: "التخطيط الاستراتيجي", alt: "شهادة HP LIFE في التخطيط الاستراتيجي في عصر الذكاء الاصطناعي" },
+        { cls: "c4", src: "assets/certs/ibm-t.webp", href: "assets/certs/ibm.webp", name: "تطوير الويب", alt: "شهادة IBM SkillsBuild في تطوير الويب" }
+      ] },
     { k: "idea", order: "1", dkin: true, label: "عندك فكرة؟", meta: "ابعت مشروعك على واتساب", metaOpen: "دوس تفتح واتساب",
       sheet: { name: "عندك فكرة؟", meta: "WA" }, lines: 3, href: "https://wa.me/0c9q" }
   ];
@@ -1332,8 +1369,9 @@ ASSETS_KF.violet = ASSETS.violet;
     /* the papers inside the pocket: each one is a link of its own once the folder is open */
     (card.files || []).forEach(function (f) {
       var sheet = document.createElement("a");
-      sheet.className = "gc-sheet proj " + f.art;
+      sheet.className = "gc-sheet proj " + (f.art || "") + (f.cls ? " " + f.cls : "");
       sheet.setAttribute("role", "listitem");
+      if (f.alt) sheet.setAttribute("aria-label", f.alt + "، افتح الشهادة");
       sheet.href = f.href;
       sheet.target = "_blank";
       sheet.rel = "noopener noreferrer";
@@ -1350,8 +1388,8 @@ ASSETS_KF.violet = ASSETS.violet;
       sheet.appendChild(head);
       var art = document.createElement("img");
       art.className = "gc-sheet-art";
-      art.src = projectPreview[f.art];
-      art.alt = "";
+      art.src = f.src || projectPreview[f.art];
+      art.alt = f.alt || "";
       sheet.appendChild(art);
       files.appendChild(sheet);
     });
@@ -1381,6 +1419,7 @@ ASSETS_KF.violet = ASSETS.violet;
       one.appendChild(lines);
       files.appendChild(one);
     }
+
     d.appendChild(files);
 
     if (card.dark) {
